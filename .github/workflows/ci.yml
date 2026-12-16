@@ -37,13 +37,13 @@ jobs:
         run: bun run --cwd packages/core build
 
       - name: Build Terminal
-        working-directory: .upstream/opencode
-        run: bun run --cwd packages/cli build
+        working-directory: .upstream/opencode/packages/cli
+        run: bun run script/build.ts --skip-install
         env:
-          OPENCODE_TARGET: linux-x64
+          OPENCODE_TARGET: linux-x64-baseline
 
       - name: Build Desktop
-        working-directory: .upstream/opencode
-        run: bun run --cwd packages/desktop build
+        working-directory: .upstream/opencode/packages/desktop
+        run: bun run build
         env:
           OPENCODE_TARGET: linux-x64
