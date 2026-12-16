@@ -1,0 +1,49 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out OpenUCode
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Clone OpenCode
+        run: bash scripts/clone-upstream.sh .upstream/opencode
+
+      - name: Apply patches
+        run: bash scripts/apply-patches.sh .upstream/opencode
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        working-directory: .upstream/opencode
+        run: bun install --frozen-lockfile
+
+      - name: Build Core
+        working-directory: .upstream/opencode
+        run: bun run --cwd packages/core build
+
+      - name: Build Terminal
+        working-directory: .upstream/opencode
+        run: bun run --cwd packages/cli build
+        env:
+          OPENCODE_TARGET: linux-x64
+
+      - name: Build Desktop
+        working-directory: .upstream/opencode
+        run: bun run --cwd packages/desktop build
+        env:
+          OPENCODE_TARGET: linux-x64
