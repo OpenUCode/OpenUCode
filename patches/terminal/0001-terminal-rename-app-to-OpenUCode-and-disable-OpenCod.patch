@@ -1,0 +1,249 @@
+From 71e8fed4e6714278a2258c384d64325f2ef5aaa8 Mon Sep 17 00:00:00 2001
+From: OpenUCode <openucode@localhost>
+Date: Thu, 17 Dec 2026 00:03:42 +0700
+Subject: [PATCH] terminal: rename app to OpenUCode and disable OpenCode
+ auto-update
+
+---
+ packages/cli/src/acp/service.ts                |  4 ++--
+ packages/cli/src/commands/commands.ts          | 10 +++++-----
+ packages/cli/src/services/updater.ts           | 15 +++++++--------
+ packages/tui/src/app.tsx                       |  6 +++---
+ packages/tui/src/attention.ts                  |  2 +-
+ packages/tui/src/component/dialog-update.tsx   | 10 +++++-----
+ packages/tui/src/component/error-component.tsx |  8 ++++----
+ packages/tui/src/mini/runtime.lifecycle.ts     |  2 +-
+ 8 files changed, 28 insertions(+), 29 deletions(-)
+
+diff --git a/packages/cli/src/acp/service.ts b/packages/cli/src/acp/service.ts
+index c439d72e..b4471a6e 100644
+--- a/packages/cli/src/acp/service.ts
++++ b/packages/cli/src/acp/service.ts
+@@ -137,7 +137,7 @@ export function make(input: {
+       }
+       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
+         authMethod._meta = {
+-          "terminal-auth": { command: "opencode", args: ["auth", "login"], label: "OpenCode Login" },
++          "terminal-auth": { command: "opencode", args: ["auth", "login"], label: "OpenUCode Login" },
+         }
+       }
+       return {
+@@ -151,7 +151,7 @@ export function make(input: {
+         },
+         authMethods: [authMethod],
+         _meta: { steering: { supported: true } },
+-        agentInfo: { name: "OpenCode", version: OPENCODE_VERSION },
++        agentInfo: { name: "OpenUCode", version: OPENCODE_VERSION },
+       }
+     }),
+     authenticate: Effect.fnUntraced(function* (params) {
+diff --git a/packages/cli/src/commands/commands.ts b/packages/cli/src/commands/commands.ts
+index 3f928206..e85044e9 100644
+--- a/packages/cli/src/commands/commands.ts
++++ b/packages/cli/src/commands/commands.ts
+@@ -71,12 +71,12 @@ const LoginParams = {
+ }
+ 
+ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME : "opencode", {
+-  description: "OpenCode command line interface",
++  description: "OpenUCode command line interface",
+   params: {
+     ...ServerParams,
+     ...PermissionParams,
+     directory: Argument.String("directory").pipe(
+-      Argument.withDescription("Directory to start OpenCode in"),
++      Argument.withDescription("Directory to start OpenUCode in"),
+       Argument.optional,
+     ),
+     continue: Flag.Boolean("continue").pipe(
+@@ -93,7 +93,7 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
+   },
+   commands: [
+     Spec.make("upgrade", {
+-      description: "Upgrade OpenCode to the latest or a specific version",
++      description: "Upgrade OpenUCode to the latest or a specific version",
+       aliases: ["update"],
+       params: {
+         target: Argument.String("target").pipe(
+@@ -108,7 +108,7 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
+       },
+     }),
+     Spec.make("uninstall", {
+-      description: "Uninstall OpenCode, keeping session data, configuration, and state",
++      description: "Uninstall OpenUCode, keeping session data, configuration, and state",
+       params: {
+         dryRun: Flag.Boolean("dry-run").pipe(
+           Flag.withDescription("Show what would be removed without removing"),
+@@ -418,7 +418,7 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
+       },
+     }),
+     Spec.make("run", {
+-      description: "Run OpenCode with a message",
++      description: "Run OpenUCode with a message",
+       globalFlags: ServerFlags,
+       params: {
+         message: Argument.String("message").pipe(
+diff --git a/packages/cli/src/services/updater.ts b/packages/cli/src/services/updater.ts
+index 0c38bab2..8941b55b 100644
+--- a/packages/cli/src/services/updater.ts
++++ b/packages/cli/src/services/updater.ts
+@@ -605,14 +605,13 @@ const make = Effect.gen(function* () {
+   })
+ 
+   const inspect = Effect.fnUntraced(function* () {
+-    if (OPENCODE_LOCAL || ["1", "true"].includes(process.env.OPENCODE_DISABLE_AUTOUPDATE?.toLowerCase() ?? "")) {
+-      yield* Effect.logInfo("update check skipped", {
+-        reason: OPENCODE_LOCAL ? "local-install" : "disabled",
+-        version: OPENCODE_VERSION,
+-        channel: OPENCODE_CHANNEL,
+-      })
+-      return undefined
+-    }
++    // OpenUCode uses its own release channel. Never call OpenCode's update service.
++    yield* Effect.logInfo("update check skipped", {
++      reason: "openucode",
++      version: OPENCODE_VERSION,
++      channel: OPENCODE_CHANNEL,
++    })
++    return undefined
+     const policy = yield* readPolicy()
+     if (policy === "disable") {
+       yield* Effect.logInfo("update check skipped", { reason: "policy-disabled" })
+diff --git a/packages/tui/src/app.tsx b/packages/tui/src/app.tsx
+index 5cfb9359..aae1695e 100644
+--- a/packages/tui/src/app.tsx
++++ b/packages/tui/src/app.tsx
+@@ -668,14 +668,14 @@ function App() {
+     if (!terminalTitleEnabled()) return
+ 
+     if (route.data.type === "home") {
+-      setTerminalTitle(renderer, "OpenCode")
++      setTerminalTitle(renderer, "OpenUCode")
+       return
+     }
+ 
+     if (route.data.type === "session") {
+       const title = session?.title
+       if (!title || isFallbackTitle(title)) {
+-        setTerminalTitle(renderer, "OpenCode")
++        setTerminalTitle(renderer, "OpenUCode")
+         return
+       }
+ 
+@@ -1090,7 +1090,7 @@ function App() {
+         ? [
+             {
+               name: "opencode.update",
+-              title: "Update OpenCode",
++              title: "Update OpenUCode",
+               slash: { name: "update" },
+               run: () => updater.open?.("manual"),
+               category: "System",
+diff --git a/packages/tui/src/attention.ts b/packages/tui/src/attention.ts
+index 544668de..07e65540 100644
+--- a/packages/tui/src/attention.ts
++++ b/packages/tui/src/attention.ts
+@@ -32,7 +32,7 @@ type AttentionHost = Attention & {
+   dispose(): void
+ }
+ 
+-const DEFAULT_TITLE = "OpenCode"
++const DEFAULT_TITLE = "OpenUCode"
+ const TITLE_LIMIT = 80
+ const MESSAGE_LIMIT = 240
+ const BUILTIN_SOUNDS: Record<AttentionSoundName, string> = {
+diff --git a/packages/tui/src/component/dialog-update.tsx b/packages/tui/src/component/dialog-update.tsx
+index bd4a56ce..ce7e2c5e 100644
+--- a/packages/tui/src/component/dialog-update.tsx
++++ b/packages/tui/src/component/dialog-update.tsx
+@@ -85,7 +85,7 @@ export function DialogUpdate(props: {
+         <DialogHeader
+           title={
+             state().type === "installing"
+-              ? "Updating OpenCode"
++              ? "Updating OpenUCode"
+               : state().type === "available" || state().type === "failed"
+                 ? "Update available"
+                 : "Update"
+@@ -110,21 +110,21 @@ export function DialogUpdate(props: {
+             </Match>
+             <Match when={current.type === "available"}>
+               <text fg={theme.text.muted}>
+-                An update is available. After installing, you'll be prompted to restart OpenCode.
++                An update is available. After installing, you'll be prompted to restart OpenUCode.
+               </text>
+             </Match>
+             <Match when={current.type === "installing"}>
+               <Spinner shimmer={theme.text.base}>
+-                {current.type === "installing" ? `Installing OpenCode ${current.version}…` : ""}
++                {current.type === "installing" ? `Installing OpenUCode ${current.version}…` : ""}
+               </Spinner>
+             </Match>
+             <Match when={current.type === "installed"}>
+               <text fg={theme.text.muted} wrapMode="word">
+-                Update successful! Restart closes OpenCode, then run opencode to use the new version.
++                Update successful! Restart closes OpenUCode, then run opencode to use the new version.
+               </text>
+             </Match>
+             <Match when={current.type === "current"}>
+-              <text fg={theme.text.muted}>OpenCode is already up to date.</text>
++              <text fg={theme.text.muted}>OpenUCode is already up to date.</text>
+             </Match>
+             <Match when={current.type === "unavailable"}>
+               <text fg={theme.text.muted} wrapMode="word">
+diff --git a/packages/tui/src/component/error-component.tsx b/packages/tui/src/component/error-component.tsx
+index 48ad4b10..f94c8753 100644
+--- a/packages/tui/src/component/error-component.tsx
++++ b/packages/tui/src/component/error-component.tsx
+@@ -117,7 +117,7 @@ export function ErrorComponent(props: { error: Error; reset: () => void; mode?:
+         {/* Headline */}
+         <box flexDirection="column" alignItems="center" flexShrink={0}>
+           <text attributes={TextAttributes.BOLD} fg={colors.text}>
+-            OpenCode crashed
++            OpenUCode crashed
+           </text>
+           <Show when={showSubtext()}>
+             <text fg={colors.muted}>An unexpected error stopped the session.</text>
+@@ -210,7 +210,7 @@ export function ErrorComponent(props: { error: Error; reset: () => void; mode?:
+                   ? "Clipboard write failed. Try again or report the crash manually."
+                   : "Copy the report and open a GitHub issue to help us fix this."}
+             </text>
+-            <text fg={colors.muted}>OpenCode {app.version}</text>
++            <text fg={colors.muted}>OpenUCode {app.version}</text>
+           </box>
+         </Show>
+       </box>
+@@ -229,7 +229,7 @@ function buildIssueURL(message: string, stack: string, version: string) {
+   url.searchParams.set("terminal", describeTerminal())
+   url.searchParams.set(
+     "reproduce",
+-    "Reported automatically from the OpenCode crash screen. If you can, describe what you were doing when it crashed.",
++    "Reported automatically from the OpenUCode crash screen. If you can, describe what you were doing when it crashed.",
+   )
+ 
+   // Budget the stack against the fully URL-encoded length (not the raw length) so
+@@ -238,7 +238,7 @@ function buildIssueURL(message: string, stack: string, version: string) {
+   // so measuring url.toString() is both correct and safe on any input.
+   const MAX_URL_LENGTH = 6000
+   const marker = "\n… (truncated)"
+-  const head = `The OpenCode TUI crashed with an unexpected error.\n\n**Error:** ${message}\n\n**Stack trace:**\n`
++  const head = `The OpenUCode TUI crashed with an unexpected error.\n\n**Error:** ${message}\n\n**Stack trace:**\n`
+   const setBody = (body: string) => url.searchParams.set("description", head + "```\n" + body + "\n```")
+ 
+   setBody(stack)
+diff --git a/packages/tui/src/mini/runtime.lifecycle.ts b/packages/tui/src/mini/runtime.lifecycle.ts
+index 880ca083..e8781d01 100644
+--- a/packages/tui/src/mini/runtime.lifecycle.ts
++++ b/packages/tui/src/mini/runtime.lifecycle.ts
+@@ -177,7 +177,7 @@ export async function createRuntimeLifecycle(input: LifecycleInput): Promise<Lif
+   if (mono) renderer.on(CliRenderEvents.EXTERNAL_OUTPUT, monoSnapshot)
+   const setTitle = (title?: string) => {
+     if (input.host.platform !== "linux") return
+-    if (!title || isFallbackTitle(title)) return setTerminalTitle(renderer, "OpenCode")
++    if (!title || isFallbackTitle(title)) return setTerminalTitle(renderer, "OpenUCode")
+     setTerminalTitle(renderer, `OC | ${title.length > 40 ? title.slice(0, 37) + "…" : title}`)
+   }
+   setTitle(input.sessionTitle)
+-- 
+2.56.0.windows.2
+

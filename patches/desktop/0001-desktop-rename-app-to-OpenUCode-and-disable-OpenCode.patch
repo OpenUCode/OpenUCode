@@ -1,0 +1,1064 @@
+From 3bc56174ef99e4ff08c5a489e5eacc635f2a2ec3 Mon Sep 17 00:00:00 2001
+From: OpenUCode <openucode@localhost>
+Date: Thu, 17 Dec 2026 00:03:42 +0700
+Subject: [PATCH] desktop: rename app to OpenUCode and disable OpenCode
+ auto-update
+
+---
+ packages/app/index.html                         |  2 +-
+ packages/app/src/app.tsx                        |  2 +-
+ packages/app/src/runtime/i18n/am.ts             |  2 +-
+ packages/app/src/runtime/i18n/ar.ts             |  2 +-
+ packages/app/src/runtime/i18n/az.ts             |  2 +-
+ packages/app/src/runtime/i18n/bg.ts             |  2 +-
+ packages/app/src/runtime/i18n/bn.ts             |  2 +-
+ packages/app/src/runtime/i18n/br.ts             |  2 +-
+ packages/app/src/runtime/i18n/bs.ts             |  2 +-
+ packages/app/src/runtime/i18n/ca.ts             |  2 +-
+ packages/app/src/runtime/i18n/cs.ts             |  2 +-
+ packages/app/src/runtime/i18n/da.ts             |  2 +-
+ packages/app/src/runtime/i18n/de.ts             |  2 +-
+ packages/app/src/runtime/i18n/desktop-native.ts | 10 +++++-----
+ packages/app/src/runtime/i18n/dz.ts             |  2 +-
+ packages/app/src/runtime/i18n/el.ts             |  2 +-
+ packages/app/src/runtime/i18n/en.ts             |  4 ++--
+ packages/app/src/runtime/i18n/es.ts             |  2 +-
+ packages/app/src/runtime/i18n/et.ts             |  2 +-
+ packages/app/src/runtime/i18n/fa.ts             |  2 +-
+ packages/app/src/runtime/i18n/fi.ts             |  2 +-
+ packages/app/src/runtime/i18n/fo.ts             |  2 +-
+ packages/app/src/runtime/i18n/fr.ts             |  2 +-
+ packages/app/src/runtime/i18n/he.ts             |  2 +-
+ packages/app/src/runtime/i18n/hi.ts             |  2 +-
+ packages/app/src/runtime/i18n/hr.ts             |  2 +-
+ packages/app/src/runtime/i18n/hu.ts             |  2 +-
+ packages/app/src/runtime/i18n/hy.ts             |  2 +-
+ packages/app/src/runtime/i18n/id.ts             |  2 +-
+ packages/app/src/runtime/i18n/is.ts             |  2 +-
+ packages/app/src/runtime/i18n/it.ts             |  2 +-
+ packages/app/src/runtime/i18n/ja.ts             |  2 +-
+ packages/app/src/runtime/i18n/ka.ts             |  2 +-
+ packages/app/src/runtime/i18n/km.ts             |  2 +-
+ packages/app/src/runtime/i18n/ko.ts             |  2 +-
+ packages/app/src/runtime/i18n/lo.ts             |  2 +-
+ packages/app/src/runtime/i18n/lt.ts             |  2 +-
+ packages/app/src/runtime/i18n/lv.ts             |  2 +-
+ packages/app/src/runtime/i18n/mk.ts             |  2 +-
+ packages/app/src/runtime/i18n/mn.ts             |  2 +-
+ packages/app/src/runtime/i18n/ms.ts             |  2 +-
+ packages/app/src/runtime/i18n/my.ts             |  2 +-
+ packages/app/src/runtime/i18n/ne.ts             |  2 +-
+ packages/app/src/runtime/i18n/nl.ts             |  2 +-
+ packages/app/src/runtime/i18n/no.ts             |  2 +-
+ packages/app/src/runtime/i18n/pa.ts             |  2 +-
+ packages/app/src/runtime/i18n/pl.ts             |  2 +-
+ packages/app/src/runtime/i18n/ro.ts             |  2 +-
+ packages/app/src/runtime/i18n/ru.ts             |  2 +-
+ packages/app/src/runtime/i18n/si.ts             |  2 +-
+ packages/app/src/runtime/i18n/sk.ts             |  2 +-
+ packages/app/src/runtime/i18n/sl.ts             |  2 +-
+ packages/app/src/runtime/i18n/sq.ts             |  2 +-
+ packages/app/src/runtime/i18n/sr.ts             |  2 +-
+ packages/app/src/runtime/i18n/sv.ts             |  2 +-
+ packages/app/src/runtime/i18n/tg.ts             |  2 +-
+ packages/app/src/runtime/i18n/th.ts             |  2 +-
+ packages/app/src/runtime/i18n/tk.ts             |  2 +-
+ packages/app/src/runtime/i18n/tr.ts             |  2 +-
+ packages/app/src/runtime/i18n/uk.ts             |  2 +-
+ packages/app/src/runtime/i18n/ur.ts             |  2 +-
+ packages/app/src/runtime/i18n/uz.ts             |  2 +-
+ packages/app/src/runtime/i18n/vi.ts             |  6 +++---
+ packages/app/src/runtime/i18n/zh.ts             |  2 +-
+ packages/app/src/runtime/i18n/zht.ts            |  2 +-
+ packages/desktop/electron-builder.config.ts     | 10 +++++-----
+ packages/desktop/src/main/identity.test.ts      | 12 ++++++------
+ packages/desktop/src/main/identity.ts           | 10 +++++-----
+ packages/desktop/src/main/windows/appearance.ts |  2 +-
+ packages/desktop/src/main/windows/early.ts      |  2 +-
+ packages/desktop/src/renderer/index.html        |  2 +-
+ packages/gui-plugins/src/updater/main.ts        |  7 ++-----
+ 72 files changed, 93 insertions(+), 96 deletions(-)
+
+diff --git a/packages/app/index.html b/packages/app/index.html
+index c9c930ac..5569f05d 100644
+--- a/packages/app/index.html
++++ b/packages/app/index.html
+@@ -7,7 +7,7 @@
+       content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover"
+     />
+     <!-- data-sm lets the MetaProvider replace this pre-load title with the app's <Title> tags. -->
+-    <title data-sm>OpenCode</title>
++    <title data-sm>OpenUCode</title>
+     <link rel="icon" type="image/x-icon" href="%OPENCODE_FAVICON%" />
+     <link rel="apple-touch-icon" sizes="180x180" href="%OPENCODE_APPLE_TOUCH_ICON%" />
+     <link rel="manifest" href="%BASE_URL%site.webmanifest" crossorigin="use-credentials" />
+diff --git a/packages/app/src/app.tsx b/packages/app/src/app.tsx
+index 4af7e15e..5a619231 100644
+--- a/packages/app/src/app.tsx
++++ b/packages/app/src/app.tsx
+@@ -75,7 +75,7 @@ export function AppBaseProviders(
+ 
+   return (
+     <MetaProvider>
+-      <Title>OpenCode</Title>
++      <Title>OpenUCode</Title>
+       <Font />
+       <ThemeProvider onThemeApplied={(mode, scheme) => props.onThemeApplied?.(mode, scheme)}>
+         <LanguageProvider locale={props.locale} onNativeTranslations={props.onNativeTranslations}>
+diff --git a/packages/app/src/runtime/i18n/am.ts b/packages/app/src/runtime/i18n/am.ts
+index 16e1cd7c..80f191e8 100644
+--- a/packages/app/src/runtime/i18n/am.ts
++++ b/packages/app/src/runtime/i18n/am.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ፋይል",
+   "desktop.menu.edit": "አርትዕ",
+   "desktop.menu.view": "እይታ",
+diff --git a/packages/app/src/runtime/i18n/ar.ts b/packages/app/src/runtime/i18n/ar.ts
+index a789857e..d68f1434 100644
+--- a/packages/app/src/runtime/i18n/ar.ts
++++ b/packages/app/src/runtime/i18n/ar.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ملف",
+   "desktop.menu.edit": "تحرير",
+   "desktop.menu.view": "عرض",
+diff --git a/packages/app/src/runtime/i18n/az.ts b/packages/app/src/runtime/i18n/az.ts
+index 223278b9..97a21e0b 100644
+--- a/packages/app/src/runtime/i18n/az.ts
++++ b/packages/app/src/runtime/i18n/az.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fayl",
+   "desktop.menu.edit": "Redaktə",
+   "desktop.menu.view": "Görünüş",
+diff --git a/packages/app/src/runtime/i18n/bg.ts b/packages/app/src/runtime/i18n/bg.ts
+index f6c81165..b2b6142c 100644
+--- a/packages/app/src/runtime/i18n/bg.ts
++++ b/packages/app/src/runtime/i18n/bg.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Файл",
+   "desktop.menu.edit": "Редактиране",
+   "desktop.menu.view": "Преглед",
+diff --git a/packages/app/src/runtime/i18n/bn.ts b/packages/app/src/runtime/i18n/bn.ts
+index 6549cee9..576fe085 100644
+--- a/packages/app/src/runtime/i18n/bn.ts
++++ b/packages/app/src/runtime/i18n/bn.ts
+@@ -3,7 +3,7 @@ import en from "./en"
+ type Keys = keyof typeof en
+ 
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ফাইল",
+   "desktop.menu.edit": "সম্পাদনা করুন",
+   "desktop.menu.view": "দেখুন",
+diff --git a/packages/app/src/runtime/i18n/br.ts b/packages/app/src/runtime/i18n/br.ts
+index 46d428c5..e61412f3 100644
+--- a/packages/app/src/runtime/i18n/br.ts
++++ b/packages/app/src/runtime/i18n/br.ts
+@@ -213,7 +213,7 @@ export const dict = {
+     "Escolha entre colocar mensagens de acompanhamento na fila ou orientar a interação atual. Use {{keybind}} para alternar.",
+   "settings.general.row.followUpBehavior.queue": "Colocar na fila",
+   "settings.general.row.followUpBehavior.steer": "Orientar",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Arquivo",
+   "desktop.menu.edit": "Editar",
+   "desktop.menu.view": "Visualizar",
+diff --git a/packages/app/src/runtime/i18n/bs.ts b/packages/app/src/runtime/i18n/bs.ts
+index 55d4bbb3..9e99d1fa 100644
+--- a/packages/app/src/runtime/i18n/bs.ts
++++ b/packages/app/src/runtime/i18n/bs.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Datoteka",
+   "desktop.menu.edit": "Uredi",
+   "desktop.menu.view": "Prikaz",
+diff --git a/packages/app/src/runtime/i18n/ca.ts b/packages/app/src/runtime/i18n/ca.ts
+index db58b1c1..baa2f372 100644
+--- a/packages/app/src/runtime/i18n/ca.ts
++++ b/packages/app/src/runtime/i18n/ca.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fitxer",
+   "desktop.menu.edit": "Edita",
+   "desktop.menu.view": "Veure",
+diff --git a/packages/app/src/runtime/i18n/cs.ts b/packages/app/src/runtime/i18n/cs.ts
+index f5373a0e..b7d8b756 100644
+--- a/packages/app/src/runtime/i18n/cs.ts
++++ b/packages/app/src/runtime/i18n/cs.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Soubor",
+   "desktop.menu.edit": "Upravit",
+   "desktop.menu.view": "Zobrazit",
+diff --git a/packages/app/src/runtime/i18n/da.ts b/packages/app/src/runtime/i18n/da.ts
+index 553eea9c..9f45ea95 100644
+--- a/packages/app/src/runtime/i18n/da.ts
++++ b/packages/app/src/runtime/i18n/da.ts
+@@ -733,7 +733,7 @@ export const dict = {
+   "error.childStore.persistedProjectMetadataCreateFailed": "Kunne ikke oprette vedvarende projektmetadata",
+   "error.childStore.storeCreateFailed": "Kunne ikke oprette lager",
+ 
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Arkiv",
+   "desktop.menu.edit": "Rediger",
+   "desktop.menu.view": "Oversigt",
+diff --git a/packages/app/src/runtime/i18n/de.ts b/packages/app/src/runtime/i18n/de.ts
+index f4ecefd0..6ca6001d 100644
+--- a/packages/app/src/runtime/i18n/de.ts
++++ b/packages/app/src/runtime/i18n/de.ts
+@@ -703,7 +703,7 @@ export const dict = {
+   "error.childStore.persistedCacheCreateFailed": "Dauerhafter Cache konnte nicht erstellt werden",
+   "error.childStore.persistedProjectMetadataCreateFailed": "Dauerhafte Projektmetadaten konnten nicht erstellt werden",
+   "error.childStore.storeCreateFailed": "Speicher konnte nicht erstellt werden",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Datei",
+   "desktop.menu.edit": "Bearbeiten",
+   "desktop.menu.view": "Ansicht",
+diff --git a/packages/app/src/runtime/i18n/desktop-native.ts b/packages/app/src/runtime/i18n/desktop-native.ts
+index c3463592..a2340611 100644
+--- a/packages/app/src/runtime/i18n/desktop-native.ts
++++ b/packages/app/src/runtime/i18n/desktop-native.ts
+@@ -244,7 +244,7 @@ export const DESKTOP_NATIVE_ENGLISH = {
+     "OpenCode uses files on network volumes for projects you open and commands you run there.",
+   "desktop.removableVolumesUsage":
+     "OpenCode uses files on removable volumes for projects you open and commands you run there.",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "File",
+   "desktop.menu.edit": "Edit",
+   "desktop.menu.view": "View",
+@@ -299,9 +299,9 @@ export const DESKTOP_NATIVE_ENGLISH = {
+   "desktop.recovery.action.exportLogs": "Export Logs",
+   "desktop.recovery.action.keepWaiting": "Keep Waiting",
+   "desktop.recovery.action.quit": "Quit",
+-  "desktop.recovery.loadFailed": "OpenCode failed to load",
+-  "desktop.recovery.terminated": "OpenCode window terminated unexpectedly",
+-  "desktop.recovery.unresponsive": "OpenCode is not responding",
++  "desktop.recovery.loadFailed": "OpenUCode failed to load",
++  "desktop.recovery.terminated": "OpenUCode window terminated unexpectedly",
++  "desktop.recovery.unresponsive": "OpenUCode is not responding",
+   "desktop.recovery.unresponsive.detail": "You can relaunch the app, open the logs, or keep waiting.",
+   "desktop.recovery.loadFailed.detail": "Window: {{window}}\nURL: {{url}}\nError: {{code}} {{description}}",
+   "desktop.recovery.terminated.detail": "Window: {{window}}\nReason: {{reason}}\nCode: {{code}}",
+@@ -319,7 +319,7 @@ export const DESKTOP_NATIVE_ENGLISH = {
+   "desktop.contextMenu.spellcheck": "Spellcheck",
+   "desktop.contextMenu.spellcheckLanguages": "Spellcheck Languages",
+ 
+-  "desktop.backgroundNotice.message": "OpenCode keeps running in the background",
++  "desktop.backgroundNotice.message": "OpenUCode keeps running in the background",
+   "desktop.backgroundNotice.detail":
+     "Your sessions, terminals and MCP servers keep going after you quit. You can change this anytime in Settings > General.",
+   "desktop.backgroundNotice.quit": "Quit",
+diff --git a/packages/app/src/runtime/i18n/dz.ts b/packages/app/src/runtime/i18n/dz.ts
+index b1fe8187..b7148084 100644
+--- a/packages/app/src/runtime/i18n/dz.ts
++++ b/packages/app/src/runtime/i18n/dz.ts
+@@ -3,7 +3,7 @@ import en from "./en"
+ type Keys = keyof typeof en
+ 
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ཡིག༌སྣོད",
+   "desktop.menu.edit": "ཞུན༌དག",
+   "desktop.menu.view": "བསམ༌འཆར",
+diff --git a/packages/app/src/runtime/i18n/el.ts b/packages/app/src/runtime/i18n/el.ts
+index 59a7f238..64362e0e 100644
+--- a/packages/app/src/runtime/i18n/el.ts
++++ b/packages/app/src/runtime/i18n/el.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Αρχείο",
+   "desktop.menu.edit": "Επεξεργασία",
+   "desktop.menu.view": "Προβολή",
+diff --git a/packages/app/src/runtime/i18n/en.ts b/packages/app/src/runtime/i18n/en.ts
+index 1c029da6..6d096063 100644
+--- a/packages/app/src/runtime/i18n/en.ts
++++ b/packages/app/src/runtime/i18n/en.ts
+@@ -1351,8 +1351,8 @@ export const dict = {
+   "settings.about.firstPublished": "First published in Missouri, USA",
+   "settings.about.firstIllustrated": "First illustrated in London, England",
+   "settings.about.website": "www.opencode.ai",
+-  "settings.about.description": "OpenCode, the open source coding agent",
+-  "settings.about.trademark": "OpenCode is a registered trademark of Anomaly Innovations, Inc.",
++  "settings.about.description": "OpenUCode, the open source coding agent",
++  "settings.about.trademark": "OpenUCode is an unofficial fork of OpenCode. OpenCode is a registered trademark of Anomaly Innovations, Inc.",
+   "settings.about.typeset": "Typeset in Inter and OpenMono",
+   "settings.about.notices.title": "Third-party notices",
+   "settings.about.notices.description": "OpenCode includes the following open source software.",
+diff --git a/packages/app/src/runtime/i18n/es.ts b/packages/app/src/runtime/i18n/es.ts
+index ef64c38b..25287a88 100644
+--- a/packages/app/src/runtime/i18n/es.ts
++++ b/packages/app/src/runtime/i18n/es.ts
+@@ -214,7 +214,7 @@ export const dict = {
+     "Elige si poner los seguimientos en cola u orientar el turno actual. Usa {{keybind}} para cambiar.",
+   "settings.general.row.followUpBehavior.queue": "Poner en cola",
+   "settings.general.row.followUpBehavior.steer": "Orientar",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Archivo",
+   "desktop.menu.edit": "Editar",
+   "desktop.menu.view": "Ver",
+diff --git a/packages/app/src/runtime/i18n/et.ts b/packages/app/src/runtime/i18n/et.ts
+index eb650916..6822970f 100644
+--- a/packages/app/src/runtime/i18n/et.ts
++++ b/packages/app/src/runtime/i18n/et.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fail",
+   "desktop.menu.edit": "Muuda",
+   "desktop.menu.view": "Vaade",
+diff --git a/packages/app/src/runtime/i18n/fa.ts b/packages/app/src/runtime/i18n/fa.ts
+index 622c33e0..c1ab861a 100644
+--- a/packages/app/src/runtime/i18n/fa.ts
++++ b/packages/app/src/runtime/i18n/fa.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "فایل",
+   "desktop.menu.edit": "ویرایش کنید",
+   "desktop.menu.view": "مشاهده کنید",
+diff --git a/packages/app/src/runtime/i18n/fi.ts b/packages/app/src/runtime/i18n/fi.ts
+index 34725f13..3e17b73d 100644
+--- a/packages/app/src/runtime/i18n/fi.ts
++++ b/packages/app/src/runtime/i18n/fi.ts
+@@ -679,7 +679,7 @@ export const dict = {
+   "workspace.status.dirty": "Tässä työtilassa havaittu yhdistämättömiä muutoksia.",
+   "workspace.delete.confirm": 'Poistetaanko työtila "{{name}}"?',
+   "workspace.delete.button": "Poista työtila",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Tiedosto",
+   "desktop.menu.edit": "Muokkaa",
+   "desktop.menu.view": "Näytä",
+diff --git a/packages/app/src/runtime/i18n/fo.ts b/packages/app/src/runtime/i18n/fo.ts
+index 4faca7ed..38944e85 100644
+--- a/packages/app/src/runtime/i18n/fo.ts
++++ b/packages/app/src/runtime/i18n/fo.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Skrá",
+   "desktop.menu.edit": "Rætta",
+   "desktop.menu.view": "Vís",
+diff --git a/packages/app/src/runtime/i18n/fr.ts b/packages/app/src/runtime/i18n/fr.ts
+index 7ce52468..1e9d2f6d 100644
+--- a/packages/app/src/runtime/i18n/fr.ts
++++ b/packages/app/src/runtime/i18n/fr.ts
+@@ -216,7 +216,7 @@ export const dict = {
+     "Choisissez de mettre les relances en attente ou d’orienter le tour en cours. Utilisez {{keybind}} pour changer.",
+   "settings.general.row.followUpBehavior.queue": "Mettre en attente",
+   "settings.general.row.followUpBehavior.steer": "Orienter",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fichier",
+   "desktop.menu.edit": "Édition",
+   "desktop.menu.view": "Affichage",
+diff --git a/packages/app/src/runtime/i18n/he.ts b/packages/app/src/runtime/i18n/he.ts
+index da6d4142..26361ec4 100644
+--- a/packages/app/src/runtime/i18n/he.ts
++++ b/packages/app/src/runtime/i18n/he.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "קובץ",
+   "desktop.menu.edit": "עריכה",
+   "desktop.menu.view": "תצוגה",
+diff --git a/packages/app/src/runtime/i18n/hi.ts b/packages/app/src/runtime/i18n/hi.ts
+index f1139652..d0faf217 100644
+--- a/packages/app/src/runtime/i18n/hi.ts
++++ b/packages/app/src/runtime/i18n/hi.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "फ़ाइल",
+   "desktop.menu.edit": "संपादित करें",
+   "desktop.menu.view": "दृश्य",
+diff --git a/packages/app/src/runtime/i18n/hr.ts b/packages/app/src/runtime/i18n/hr.ts
+index 4eb32591..1737b39c 100644
+--- a/packages/app/src/runtime/i18n/hr.ts
++++ b/packages/app/src/runtime/i18n/hr.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Datoteka",
+   "desktop.menu.edit": "Uredi",
+   "desktop.menu.view": "Prikaz",
+diff --git a/packages/app/src/runtime/i18n/hu.ts b/packages/app/src/runtime/i18n/hu.ts
+index 391ff939..31f9181e 100644
+--- a/packages/app/src/runtime/i18n/hu.ts
++++ b/packages/app/src/runtime/i18n/hu.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fájl",
+   "desktop.menu.edit": "Szerkesztés",
+   "desktop.menu.view": "Nézet",
+diff --git a/packages/app/src/runtime/i18n/hy.ts b/packages/app/src/runtime/i18n/hy.ts
+index d15f2e2a..647176d1 100644
+--- a/packages/app/src/runtime/i18n/hy.ts
++++ b/packages/app/src/runtime/i18n/hy.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Ֆայլ",
+   "desktop.menu.edit": "Խմբագրել",
+   "desktop.menu.view": "Դիտել",
+diff --git a/packages/app/src/runtime/i18n/id.ts b/packages/app/src/runtime/i18n/id.ts
+index 91c5d306..3a9abed2 100644
+--- a/packages/app/src/runtime/i18n/id.ts
++++ b/packages/app/src/runtime/i18n/id.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Berkas",
+   "desktop.menu.edit": "Sunting",
+   "desktop.menu.view": "Tampilan",
+diff --git a/packages/app/src/runtime/i18n/is.ts b/packages/app/src/runtime/i18n/is.ts
+index ec1daa37..bcc1b0d0 100644
+--- a/packages/app/src/runtime/i18n/is.ts
++++ b/packages/app/src/runtime/i18n/is.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Skrá",
+   "desktop.menu.edit": "Breyta",
+   "desktop.menu.view": "Skoða",
+diff --git a/packages/app/src/runtime/i18n/it.ts b/packages/app/src/runtime/i18n/it.ts
+index 67eee8b3..f8c47920 100644
+--- a/packages/app/src/runtime/i18n/it.ts
++++ b/packages/app/src/runtime/i18n/it.ts
+@@ -701,7 +701,7 @@ export const dict = {
+   "workspace.status.dirty": "Modifiche non integrate rilevate in quest'area di lavoro.",
+   "workspace.delete.confirm": 'Eliminare l\'area di lavoro "{{name}}"?',
+   "workspace.delete.button": "Elimina l'area di lavoro",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "File",
+   "desktop.menu.edit": "Modifica",
+   "desktop.menu.view": "Vista",
+diff --git a/packages/app/src/runtime/i18n/ja.ts b/packages/app/src/runtime/i18n/ja.ts
+index 08c111ec..ad9bafd5 100644
+--- a/packages/app/src/runtime/i18n/ja.ts
++++ b/packages/app/src/runtime/i18n/ja.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ファイル",
+   "desktop.menu.edit": "編集",
+   "desktop.menu.view": "表示",
+diff --git a/packages/app/src/runtime/i18n/ka.ts b/packages/app/src/runtime/i18n/ka.ts
+index 8d34e562..bce14d9d 100644
+--- a/packages/app/src/runtime/i18n/ka.ts
++++ b/packages/app/src/runtime/i18n/ka.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ფაილი",
+   "desktop.menu.edit": "რედაქტირება",
+   "desktop.menu.view": "ნახვა",
+diff --git a/packages/app/src/runtime/i18n/km.ts b/packages/app/src/runtime/i18n/km.ts
+index 79a4a2dc..09072732 100644
+--- a/packages/app/src/runtime/i18n/km.ts
++++ b/packages/app/src/runtime/i18n/km.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ឯកសារ",
+   "desktop.menu.edit": "កែសម្រួល",
+   "desktop.menu.view": "មើល",
+diff --git a/packages/app/src/runtime/i18n/ko.ts b/packages/app/src/runtime/i18n/ko.ts
+index 5921455d..ffe418e0 100644
+--- a/packages/app/src/runtime/i18n/ko.ts
++++ b/packages/app/src/runtime/i18n/ko.ts
+@@ -491,7 +491,7 @@ export const dict = {
+ 
+   "command.logs.export": "로그 내보내기",
+ 
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "파일",
+   "desktop.menu.edit": "편집",
+   "desktop.menu.view": "보기",
+diff --git a/packages/app/src/runtime/i18n/lo.ts b/packages/app/src/runtime/i18n/lo.ts
+index c2756ef3..5232531d 100644
+--- a/packages/app/src/runtime/i18n/lo.ts
++++ b/packages/app/src/runtime/i18n/lo.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ໄຟລ໌",
+   "desktop.menu.edit": "ແກ້ໄຂ",
+   "desktop.menu.view": "ເບິ່ງ",
+diff --git a/packages/app/src/runtime/i18n/lt.ts b/packages/app/src/runtime/i18n/lt.ts
+index fbad5976..af29ba2c 100644
+--- a/packages/app/src/runtime/i18n/lt.ts
++++ b/packages/app/src/runtime/i18n/lt.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Failas",
+   "desktop.menu.edit": "Taisa",
+   "desktop.menu.view": "Rodymas",
+diff --git a/packages/app/src/runtime/i18n/lv.ts b/packages/app/src/runtime/i18n/lv.ts
+index bfb8c56b..09142944 100644
+--- a/packages/app/src/runtime/i18n/lv.ts
++++ b/packages/app/src/runtime/i18n/lv.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fails",
+   "desktop.menu.edit": "Rediģēt",
+   "desktop.menu.view": "Skats",
+diff --git a/packages/app/src/runtime/i18n/mk.ts b/packages/app/src/runtime/i18n/mk.ts
+index 103c7249..49dd05de 100644
+--- a/packages/app/src/runtime/i18n/mk.ts
++++ b/packages/app/src/runtime/i18n/mk.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Датотека",
+   "desktop.menu.edit": "Уреди",
+   "desktop.menu.view": "Прикажи",
+diff --git a/packages/app/src/runtime/i18n/mn.ts b/packages/app/src/runtime/i18n/mn.ts
+index 009ba3d6..b9f4e4b0 100644
+--- a/packages/app/src/runtime/i18n/mn.ts
++++ b/packages/app/src/runtime/i18n/mn.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Файл",
+   "desktop.menu.edit": "Засварлах",
+   "desktop.menu.view": "Харах",
+diff --git a/packages/app/src/runtime/i18n/ms.ts b/packages/app/src/runtime/i18n/ms.ts
+index 907311e5..c5affd36 100644
+--- a/packages/app/src/runtime/i18n/ms.ts
++++ b/packages/app/src/runtime/i18n/ms.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fail",
+   "desktop.menu.edit": "Sunting",
+   "desktop.menu.view": "Paparan",
+diff --git a/packages/app/src/runtime/i18n/my.ts b/packages/app/src/runtime/i18n/my.ts
+index 436f7f46..e101b496 100644
+--- a/packages/app/src/runtime/i18n/my.ts
++++ b/packages/app/src/runtime/i18n/my.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ဖိုင်",
+   "desktop.menu.edit": "တည်းဖြတ်ပါ။",
+   "desktop.menu.view": "ကြည့်ရန်",
+diff --git a/packages/app/src/runtime/i18n/ne.ts b/packages/app/src/runtime/i18n/ne.ts
+index 564d95a4..9530d18d 100644
+--- a/packages/app/src/runtime/i18n/ne.ts
++++ b/packages/app/src/runtime/i18n/ne.ts
+@@ -3,7 +3,7 @@ import en from "./en"
+ type Keys = keyof typeof en
+ 
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "फाइल",
+   "desktop.menu.edit": "सम्पादन गर्नुहोस्",
+   "desktop.menu.view": "हेर्नुहोस्",
+diff --git a/packages/app/src/runtime/i18n/nl.ts b/packages/app/src/runtime/i18n/nl.ts
+index 17f190ea..3b4fff92 100644
+--- a/packages/app/src/runtime/i18n/nl.ts
++++ b/packages/app/src/runtime/i18n/nl.ts
+@@ -204,7 +204,7 @@ export const dict = {
+     "Kies of vervolgberichten in de wachtrij komen of de huidige beurt bijsturen. Gebruik {{keybind}} om te wisselen.",
+   "settings.general.row.followUpBehavior.queue": "In wachtrij plaatsen",
+   "settings.general.row.followUpBehavior.steer": "Bijsturen",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Bestand",
+   "desktop.menu.edit": "Bewerken",
+   "desktop.menu.view": "Weergave",
+diff --git a/packages/app/src/runtime/i18n/no.ts b/packages/app/src/runtime/i18n/no.ts
+index 1a9303a0..45fbbe0b 100644
+--- a/packages/app/src/runtime/i18n/no.ts
++++ b/packages/app/src/runtime/i18n/no.ts
+@@ -197,7 +197,7 @@ export const dict = {
+     "Velg om oppfølginger skal legges i kø eller styre den gjeldende turen. Bruk {{keybind}} for å bytte.",
+   "settings.general.row.followUpBehavior.queue": "Legg i kø",
+   "settings.general.row.followUpBehavior.steer": "Styr",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Arkiv",
+   "desktop.menu.edit": "Rediger",
+   "desktop.menu.view": "Vis",
+diff --git a/packages/app/src/runtime/i18n/pa.ts b/packages/app/src/runtime/i18n/pa.ts
+index 6d857853..ecbe4921 100644
+--- a/packages/app/src/runtime/i18n/pa.ts
++++ b/packages/app/src/runtime/i18n/pa.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "فائل",
+   "desktop.menu.edit": "ترمیم",
+   "desktop.menu.view": "نظارہ",
+diff --git a/packages/app/src/runtime/i18n/pl.ts b/packages/app/src/runtime/i18n/pl.ts
+index ec92f08e..efcb9145 100644
+--- a/packages/app/src/runtime/i18n/pl.ts
++++ b/packages/app/src/runtime/i18n/pl.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Plik",
+   "desktop.menu.edit": "Edycja",
+   "desktop.menu.view": "Widok",
+diff --git a/packages/app/src/runtime/i18n/ro.ts b/packages/app/src/runtime/i18n/ro.ts
+index 13044934..68221716 100644
+--- a/packages/app/src/runtime/i18n/ro.ts
++++ b/packages/app/src/runtime/i18n/ro.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fișier",
+   "desktop.menu.edit": "Editare",
+   "desktop.menu.view": "Vizualizare",
+diff --git a/packages/app/src/runtime/i18n/ru.ts b/packages/app/src/runtime/i18n/ru.ts
+index 93a8d00f..9b53321a 100644
+--- a/packages/app/src/runtime/i18n/ru.ts
++++ b/packages/app/src/runtime/i18n/ru.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Файл",
+   "desktop.menu.edit": "Правка",
+   "desktop.menu.view": "Вид",
+diff --git a/packages/app/src/runtime/i18n/si.ts b/packages/app/src/runtime/i18n/si.ts
+index fe257205..b85351ed 100644
+--- a/packages/app/src/runtime/i18n/si.ts
++++ b/packages/app/src/runtime/i18n/si.ts
+@@ -3,7 +3,7 @@ import en from "./en"
+ type Keys = keyof typeof en
+ 
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ගොනුව",
+   "desktop.menu.edit": "සංස්කරණය කරන්න",
+   "desktop.menu.view": "බලන්න",
+diff --git a/packages/app/src/runtime/i18n/sk.ts b/packages/app/src/runtime/i18n/sk.ts
+index 79c9f73c..ce8bc0c5 100644
+--- a/packages/app/src/runtime/i18n/sk.ts
++++ b/packages/app/src/runtime/i18n/sk.ts
+@@ -25,7 +25,7 @@ export const dict = {
+   "session.background.subagent.many": "{{count}} podagenta",
+   "settings.about.otherContributor.few": "{{count}} ďalší",
+   "settings.about.otherContributor.many": "{{count}} ďalšieho",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Súbor",
+   "desktop.menu.edit": "Upraviť",
+   "desktop.menu.view": "Zobraziť",
+diff --git a/packages/app/src/runtime/i18n/sl.ts b/packages/app/src/runtime/i18n/sl.ts
+index 2a4d9bad..24074bd3 100644
+--- a/packages/app/src/runtime/i18n/sl.ts
++++ b/packages/app/src/runtime/i18n/sl.ts
+@@ -25,7 +25,7 @@ export const dict = {
+   "session.background.subagent.few": "{{count}} podagenti",
+   "settings.about.otherContributor.two": "{{count}} druga",
+   "settings.about.otherContributor.few": "{{count}} drugi",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Datoteka",
+   "desktop.menu.edit": "Uredi",
+   "desktop.menu.view": "Pogled",
+diff --git a/packages/app/src/runtime/i18n/sq.ts b/packages/app/src/runtime/i18n/sq.ts
+index 5e16fbde..96745d30 100644
+--- a/packages/app/src/runtime/i18n/sq.ts
++++ b/packages/app/src/runtime/i18n/sq.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Skedari",
+   "desktop.menu.edit": "Redakto",
+   "desktop.menu.view": "Shiko",
+diff --git a/packages/app/src/runtime/i18n/sr.ts b/packages/app/src/runtime/i18n/sr.ts
+index c6a54def..5f0f21bf 100644
+--- a/packages/app/src/runtime/i18n/sr.ts
++++ b/packages/app/src/runtime/i18n/sr.ts
+@@ -12,7 +12,7 @@ export const dict = {
+   "session.background.shell.few": "{{count}} љуске",
+   "session.background.subagent.few": "{{count}} подагента",
+   "settings.about.otherContributor.few": "{{count}} друга",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "датотека",
+   "desktop.menu.edit": "Уреди",
+   "desktop.menu.view": "Приказ",
+diff --git a/packages/app/src/runtime/i18n/sv.ts b/packages/app/src/runtime/i18n/sv.ts
+index 60c7a1e1..4b4634c4 100644
+--- a/packages/app/src/runtime/i18n/sv.ts
++++ b/packages/app/src/runtime/i18n/sv.ts
+@@ -198,7 +198,7 @@ export const dict = {
+     "Välj om uppföljningar ska köas eller styra den aktuella turen. Använd {{keybind}} för att växla.",
+   "settings.general.row.followUpBehavior.queue": "Lägg i kö",
+   "settings.general.row.followUpBehavior.steer": "Styr",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Arkiv",
+   "desktop.menu.edit": "Redigera",
+   "desktop.menu.view": "Visa",
+diff --git a/packages/app/src/runtime/i18n/tg.ts b/packages/app/src/runtime/i18n/tg.ts
+index 8d2bc9ad..0be949fc 100644
+--- a/packages/app/src/runtime/i18n/tg.ts
++++ b/packages/app/src/runtime/i18n/tg.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Файл",
+   "desktop.menu.edit": "Таҳрир",
+   "desktop.menu.view": "Намоиш",
+diff --git a/packages/app/src/runtime/i18n/th.ts b/packages/app/src/runtime/i18n/th.ts
+index 7cc63fc9..de936f95 100644
+--- a/packages/app/src/runtime/i18n/th.ts
++++ b/packages/app/src/runtime/i18n/th.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "ไฟล์",
+   "desktop.menu.edit": "แก้ไข",
+   "desktop.menu.view": "มุมมอง",
+diff --git a/packages/app/src/runtime/i18n/tk.ts b/packages/app/src/runtime/i18n/tk.ts
+index 3235f33f..1814d6a6 100644
+--- a/packages/app/src/runtime/i18n/tk.ts
++++ b/packages/app/src/runtime/i18n/tk.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Faýl",
+   "desktop.menu.edit": "Redaktirläň",
+   "desktop.menu.view": "Gör",
+diff --git a/packages/app/src/runtime/i18n/tr.ts b/packages/app/src/runtime/i18n/tr.ts
+index 91792ff6..6f18f749 100644
+--- a/packages/app/src/runtime/i18n/tr.ts
++++ b/packages/app/src/runtime/i18n/tr.ts
+@@ -3,7 +3,7 @@ import en from "./en"
+ type Keys = keyof typeof en
+ 
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Dosya",
+   "desktop.menu.edit": "Düzen",
+   "desktop.menu.view": "Görünüm",
+diff --git a/packages/app/src/runtime/i18n/uk.ts b/packages/app/src/runtime/i18n/uk.ts
+index 8521bcf6..5ccb987b 100644
+--- a/packages/app/src/runtime/i18n/uk.ts
++++ b/packages/app/src/runtime/i18n/uk.ts
+@@ -17,7 +17,7 @@ export const dict = {
+   "session.queue.count.many": "{{count}} елементів у черзі",
+   "settings.about.otherContributor.few": "{{count}} інші",
+   "settings.about.otherContributor.many": "{{count}} інших",
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Файл",
+   "desktop.menu.edit": "Редагування",
+   "desktop.menu.view": "Вигляд",
+diff --git a/packages/app/src/runtime/i18n/ur.ts b/packages/app/src/runtime/i18n/ur.ts
+index 096b4887..ae08a76b 100644
+--- a/packages/app/src/runtime/i18n/ur.ts
++++ b/packages/app/src/runtime/i18n/ur.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "فائل",
+   "desktop.menu.edit": "ترمیم",
+   "desktop.menu.view": "دیکھیں",
+diff --git a/packages/app/src/runtime/i18n/uz.ts b/packages/app/src/runtime/i18n/uz.ts
+index 1a553364..22a0e30d 100644
+--- a/packages/app/src/runtime/i18n/uz.ts
++++ b/packages/app/src/runtime/i18n/uz.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Fayl",
+   "desktop.menu.edit": "Tahrirlash",
+   "desktop.menu.view": "Ko'rish",
+diff --git a/packages/app/src/runtime/i18n/vi.ts b/packages/app/src/runtime/i18n/vi.ts
+index f9bcba03..53987b9e 100644
+--- a/packages/app/src/runtime/i18n/vi.ts
++++ b/packages/app/src/runtime/i18n/vi.ts
+@@ -1,5 +1,5 @@
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "Tệp",
+   "desktop.menu.edit": "Chỉnh sửa",
+   "desktop.menu.view": "Xem",
+@@ -682,8 +682,8 @@ export const dict = {
+   "settings.about.firstPublished": "Xuất bản lần đầu ở Missouri, Mỹ",
+   "settings.about.firstIllustrated": "Minh họa đầu tiên ở London, Anh",
+   "settings.about.website": "www.opencode.ai",
+-  "settings.about.description": "OpenCode, tác nhân mã hóa nguồn mở",
+-  "settings.about.trademark": "OpenCode là nhãn hiệu đã đăng ký của Anomaly Innovations, Inc.",
++  "settings.about.description": "OpenUCode, tác nhân mã hóa nguồn mở",
++  "settings.about.trademark": "OpenUCode là bản fork không chính thức của OpenCode. OpenCode là nhãn hiệu đã đăng ký của Anomaly Innovations, Inc.",
+   "settings.about.typeset": "Bộ sắp chữ trong Inter và OpenMono",
+   "settings.about.tagline": "AI không thể xây dựng phần mềm tuyệt vời nếu không có bạn",
+   "settings.about.copyright": "© Anomaly Đổi mới, Inc.",
+diff --git a/packages/app/src/runtime/i18n/zh.ts b/packages/app/src/runtime/i18n/zh.ts
+index 87e3549b..51761765 100644
+--- a/packages/app/src/runtime/i18n/zh.ts
++++ b/packages/app/src/runtime/i18n/zh.ts
+@@ -3,7 +3,7 @@ import en from "./en"
+ type Keys = keyof typeof en
+ 
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "文件",
+   "desktop.menu.edit": "编辑",
+   "desktop.menu.view": "视图",
+diff --git a/packages/app/src/runtime/i18n/zht.ts b/packages/app/src/runtime/i18n/zht.ts
+index 733538aa..4557ef82 100644
+--- a/packages/app/src/runtime/i18n/zht.ts
++++ b/packages/app/src/runtime/i18n/zht.ts
+@@ -3,7 +3,7 @@ import en from "./en"
+ type Keys = keyof typeof en
+ 
+ export const dict = {
+-  "desktop.menu.app": "OpenCode",
++  "desktop.menu.app": "OpenUCode",
+   "desktop.menu.file": "檔案",
+   "desktop.menu.edit": "編輯",
+   "desktop.menu.view": "檢視",
+diff --git a/packages/desktop/electron-builder.config.ts b/packages/desktop/electron-builder.config.ts
+index 2def6dbd..fe7f0038 100644
+--- a/packages/desktop/electron-builder.config.ts
++++ b/packages/desktop/electron-builder.config.ts
+@@ -254,7 +254,7 @@ export function getConfig() {
+       return {
+         ...base,
+         appId,
+-        productName: "OpenCode Dev",
++        productName: "OpenUCode Dev",
+         publish: updateFeed("dev"),
+         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
+         rpm: {
+@@ -268,8 +268,8 @@ export function getConfig() {
+       return {
+         ...base,
+         appId,
+-        productName: "OpenCode Beta",
+-        protocols: { name: "OpenCode Beta", schemes: ["opencode"] },
++        productName: "OpenUCode Beta",
++        protocols: { name: "OpenUCode Beta", schemes: ["opencode"] },
+         publish: updateFeed("beta"),
+         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
+         rpm: {
+@@ -283,8 +283,8 @@ export function getConfig() {
+       return {
+         ...base,
+         appId,
+-        productName: "OpenCode",
+-        protocols: { name: "OpenCode", schemes: ["opencode"] },
++        productName: "OpenUCode",
++        protocols: { name: "OpenUCode", schemes: ["opencode"] },
+         // An Icon Composer package compiles to Assets.car, which macOS 26 and later draw the app icon from
+         // (Dock, Finder, system dialogs and the system icon styles). Older macOS keeps using the ICNS.
+         mac: { ...base.mac, icon: "resources/icons/icon.icon" },
+diff --git a/packages/desktop/src/main/identity.test.ts b/packages/desktop/src/main/identity.test.ts
+index 53aaf873..143cb104 100644
+--- a/packages/desktop/src/main/identity.test.ts
++++ b/packages/desktop/src/main/identity.test.ts
+@@ -5,35 +5,35 @@ test.each([
+   {
+     channel: "dev",
+     packaged: true,
+-    appName: "OpenCode Dev",
++    appName: "OpenUCode Dev",
+     appID: "ai.opencode.desktop.dev",
+     appUserModelID: "ai.opencode.desktop.dev",
+   },
+   {
+     channel: "beta",
+     packaged: true,
+-    appName: "OpenCode Beta",
++    appName: "OpenUCode Beta",
+     appID: "ai.opencode.desktop.beta",
+     appUserModelID: "ai.opencode.desktop.beta",
+   },
+   {
+     channel: "prod",
+     packaged: true,
+-    appName: "OpenCode",
++    appName: "OpenUCode",
+     appID: "ai.opencode.desktop",
+     appUserModelID: "ai.opencode.desktop",
+   },
+   {
+     channel: "local",
+     packaged: false,
+-    appName: "OpenCode Dev",
++    appName: "OpenUCode Dev",
+     appID: "ai.opencode.desktop.dev",
+     appUserModelID: "ai.opencode.desktop.local",
+   },
+   {
+     channel: "dev",
+     packaged: false,
+-    appName: "OpenCode Dev",
++    appName: "OpenUCode Dev",
+     appID: "ai.opencode.desktop.dev",
+     appUserModelID: "ai.opencode.desktop.local",
+   },
+@@ -44,7 +44,7 @@ test.each([
+   },
+ )
+ 
+-const installedExe = "C:\\Users\\user\\AppData\\Local\\Programs\\ai.opencode.desktop.dev\\OpenCode Dev.exe"
++const installedExe = "C:\\Users\\user\\AppData\\Local\\Programs\\ai.opencode.desktop.dev\\OpenUCode Dev.exe"
+ 
+ const devElectron = "D:\\repo\\node_modules\\electron\\dist\\electron.exe"
+ 
+diff --git a/packages/desktop/src/main/identity.ts b/packages/desktop/src/main/identity.ts
+index ce3273a9..f486acb1 100644
+--- a/packages/desktop/src/main/identity.ts
++++ b/packages/desktop/src/main/identity.ts
+@@ -3,10 +3,10 @@ import path from "node:path"
+ export type Channel = "local" | "dev" | "beta" | "prod"
+ 
+ const appNames: Record<Channel, string> = {
+-  local: "OpenCode Dev",
+-  dev: "OpenCode Dev",
+-  beta: "OpenCode Beta",
+-  prod: "OpenCode",
++  local: "OpenUCode Dev",
++  dev: "OpenUCode Dev",
++  beta: "OpenUCode Beta",
++  prod: "OpenUCode",
+ }
+ 
+ const appIDs: Record<Channel, string> = {
+@@ -24,7 +24,7 @@ const LOCAL_APP_USER_MODEL_ID = "ai.opencode.desktop.local"
+ 
+ export function resolveIdentity(channel: Channel, packaged: boolean) {
+   return {
+-    appName: packaged ? appNames[channel] : "OpenCode Dev",
++    appName: packaged ? appNames[channel] : "OpenUCode Dev",
+     appID: packaged ? appIDs[channel] : "ai.opencode.desktop.dev",
+     appUserModelID: packaged ? appIDs[channel] : LOCAL_APP_USER_MODEL_ID,
+   }
+diff --git a/packages/desktop/src/main/windows/appearance.ts b/packages/desktop/src/main/windows/appearance.ts
+index 6373bc7e..d3fd41b0 100644
+--- a/packages/desktop/src/main/windows/appearance.ts
++++ b/packages/desktop/src/main/windows/appearance.ts
+@@ -26,7 +26,7 @@ let backgroundColor: string | undefined
+ 
+ export function windowAppearance(path: Path.Path, paths: DesktopPaths.Resolved) {
+   return {
+-    title: "OpenCode",
++    title: "OpenUCode",
+     icon: iconPath(path, paths),
+     backgroundColor: backgroundColor ?? storedBackgroundColor(),
+     ...platformFrame(tone(), storedZoomLevel()),
+diff --git a/packages/desktop/src/main/windows/early.ts b/packages/desktop/src/main/windows/early.ts
+index 96886720..fadbd14c 100644
+--- a/packages/desktop/src/main/windows/early.ts
++++ b/packages/desktop/src/main/windows/early.ts
+@@ -95,7 +95,7 @@ export function createEarlyWindow() {
+     height: state.height,
+     show: !deferReveal,
+     autoHideMenuBar: true,
+-    title: "OpenCode",
++    title: "OpenUCode",
+     icon: path.join(icons, `icon.${process.platform === "win32" ? "ico" : "png"}`),
+     backgroundColor: storedBackgroundColor(),
+     ...platformFrame(tone(), zoom),
+diff --git a/packages/desktop/src/renderer/index.html b/packages/desktop/src/renderer/index.html
+index e7031d31..eaf87cc5 100644
+--- a/packages/desktop/src/renderer/index.html
++++ b/packages/desktop/src/renderer/index.html
+@@ -4,7 +4,7 @@
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+     <!-- data-sm lets the MetaProvider replace this pre-load title with the app's <Title> tags. -->
+-    <title data-sm>OpenCode</title>
++    <title data-sm>OpenUCode</title>
+     <link rel="icon" type="image/png" href="./favicon-96x96-v3.png" sizes="96x96" />
+     <link rel="icon" type="image/svg+xml" href="./favicon-v3.svg" />
+     <link rel="shortcut icon" href="./favicon-v3.ico" />
+diff --git a/packages/gui-plugins/src/updater/main.ts b/packages/gui-plugins/src/updater/main.ts
+index d07e0d15..ced85a08 100644
+--- a/packages/gui-plugins/src/updater/main.ts
++++ b/packages/gui-plugins/src/updater/main.ts
+@@ -1,5 +1,3 @@
+-import { existsSync } from "node:fs"
+-import { join } from "node:path"
+ import { dialog } from "electron"
+ import { Effect, Exit, Schema, Scope } from "effect"
+ import { builtinMainContext } from "@opencode/plugin/gui/builtin"
+@@ -13,9 +11,8 @@ const setup: Plugin.MainSetup = async (ctx) => {
+   const builtin = builtinMainContext(ctx)
+   const build = ctx.app
+   const lifecycle = builtin.lifecycle
+-  // electron-updater reads its feed from app-update.yml. Distro packages that update the app themselves (such as the
+-  // AUR's opencode-desktop-bin) delete it, and every check would then fail.
+-  const enabled = build.packaged && existsSync(join(process.resourcesPath, "app-update.yml"))
++  // OpenUCode does not use OpenCode's update service, so keep the updater off.
++  const enabled = false
+   // Holds no resources, so it needs no cleanup.
+   const context = logContext(ctx.log.write)
+   const runPromise = Effect.runPromiseWith(context)
+-- 
+2.56.0.windows.2
+
